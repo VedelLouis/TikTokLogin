@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection | TikTok</title>
+    <link rel="icon" type="image/x-icon" href="/IMG/tiktok.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="index.html"><img src="IMG/TT_logo.png" alt="tiktok logo" id="tt-logo"></a>
+        <p id="help-feed"><i class='bx bx-help-circle'></i><a class="txt-help" href="https://www.tiktok.com/feedback/?lang=fr">Commentaires et assistance</a></p>
+    </nav>
+</header>
+<main>
+    <div class="login-container">
+        <h1 id="login-heading">Connexion</h1>
+        <form action="login.php" method="post" class="formLogin">
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="E-mail ou nom d'utilisateur" required>
+            </div>
+            <div class="form-group password-group">
+                <input type="password" id="password" name="password" placeholder="Mot de passe" required>
+                <i class='bx bx-low-vision' id="toggle-password"></i>
+                <div id="forgot-password">
+                    <a href="#" id="forgot-password-link">Mot de passe oublié ?</a>
+                </div>
+            </div>
+            <button type="submit" id="login-button">Connexion</button>
+        </form>
+        <a href="index.html" class="backbtn">
+            <i class='bx bx-chevron-left'></i> Retour
+        </a>
+    </div>
+    <div class="sign-up-div">
+        <p id="sign-up">Tu n'as de compte ? <a href="https://www.tiktok.com/signup"><span>Inscription</span></a></p>
+    </div>
+</main>
+<script>
+    document.getElementById('email').addEventListener('input', checkForm);
+    document.getElementById('password').addEventListener('input', checkForm);
+
+    function checkForm() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const loginButton = document.getElementById('login-button');
+
+        if (email && password) {
+            loginButton.disabled = false;
+            loginButton.classList.add('active');
+        } else {
+            loginButton.disabled = true;
+            loginButton.classList.remove('active');
+        }
+    }
+
+    document.getElementById('toggle-password').addEventListener('click', function() {
+        const passwordField = document.getElementById('password');
+        const icon = document.getElementById('toggle-password');
+
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            icon.classList.replace('bx-low-vision', 'bx-show');
+        } else {
+            passwordField.type = 'password';
+            icon.classList.replace('bx-show', 'bx-low-vision');
+        }
+    });
+
+    document.getElementById('forgot-password-link').addEventListener('click', function(event) {
+        event.preventDefault();
+        alert("La fonctionnalité de réinitialisation du mot de passe est désactivée pour le moment.");
+    });
+</script>
+</body>
+</html>

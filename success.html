@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection | TikTok</title>
+    <link rel="icon" type="image/x-icon" href="/IMG/tiktok.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="https://www.tiktok.com/"><img src="IMG/TT_logo.png" alt="tiktok logo" id="tt-logo"></a>
+        <p id="help-feed"><i class='bx bx-help-circle'></i><a class="txt-help" href="https://www.tiktok.com/feedback/?lang=fr">Commentaires et assistance</a></p>
+    </nav>
+</header>
+<main>
+    <section class="verification-message">
+        <h1 class="heading-success">Connexion réussie</h1>
+        <p class="text-success">Votre identité va être vérifiée, nous reviendrons vers vous dans les plus brefs délais après enquête.</p>
+        <p id="redirect-message">Vous allez être redirigé dans <span id="countdown">10</span> secondes...</p>
+    </section>
+</main>
+<script>
+    let countdownNumber = 10;
+    const countdownElement = document.getElementById('countdown');
+
+    const countdownInterval = setInterval(() => {
+        countdownNumber--;
+        countdownElement.textContent = countdownNumber;
+
+        if (countdownNumber === 0) {
+            clearInterval(countdownInterval);
+            window.location.href = "https://www.tiktok.com/";
+        }
+    }, 1000);
+</script>
+</body>
+</html>
